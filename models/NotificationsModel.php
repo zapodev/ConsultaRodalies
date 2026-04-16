@@ -1,6 +1,6 @@
 <?php
 
-include_once __DIR__.'/../includes/getResource.php';
+require(__DIR__.'/../includes/getResource.php');
 
 class NotificationsModel {
     private $notifications;

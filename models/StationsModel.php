@@ -1,7 +1,8 @@
 <?php
 
-include_once __DIR__.'/../includes/core/ResourceManager.php';
-require_once(__DIR__.'/../includes/strategies/DownloadStations.php');
+require(__DIR__.'/../includes/core/ResourceManager.php');
+require(__DIR__.'/../includes/strategies/DownloadStations.php');
+require(__DIR__.'/../config/config.php');
 
 class StationsModel {
     private $stations;
@@ -11,13 +12,12 @@ class StationsModel {
     }
 
     public function getStations() {
-
         $manager = new ResourceManager();
         $manager->setStrategy(new DownloadStations(
             'https://data.renfe.com/dataset/estaciones-rodalies-barcelona', 
-            'estaciones-rodalies-barcelona'));
+            'stations'));
         $manager->fetch();
-        $stationsJson = file_get_contents(__DIR__.'/../cache/estaciones-rodalies-barcelona.json');
+        $stationsJson = file_get_contents(CACHE_DIR. 'stations.json');
             $this->stations = json_decode($stationsJson, true);
             return $this->stations;
         }

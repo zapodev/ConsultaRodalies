@@ -29,7 +29,6 @@ class DownloadStations extends DownloadResource implements DownloadStrategy{
             fwrite($file,$page);
             fclose($file);
         }
-
         $doc = new DOMDocument();
         $doc->loadHTMLFile($temporalFilePath);
         $links = $doc->getElementsByTagName('a');
