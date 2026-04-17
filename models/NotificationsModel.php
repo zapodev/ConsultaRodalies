@@ -1,6 +1,8 @@
 <?php
 
-require(__DIR__.'/../includes/getResource.php');
+require_once(__DIR__.'/../includes/core/ResourceManager.php');
+require_once(__DIR__.'/../includes/strategies/DownloadNotifications.php');
+require_once(__DIR__.'/../config/config.php');
 
 class NotificationsModel {
     private $notifications;
@@ -10,14 +12,21 @@ class NotificationsModel {
     }
 
     public function getNotifications() {
-
-        $notificationsPath = __DIR__. '/../cache/incidencias-avisos.json';
-        if (!file_exists($notificationsPath)) {
-            getResource('https://data.renfe.com/dataset/incidencias-avisos', 'incidencias-avisos'); 
+        $filePath = CACHE_DIR. 'alerts.json';
+        if (!file_exists($filePath)) {
+            $this->downloadNotifications();
         }
-        $notificationsJson = file_get_contents($notificationsPath);
+        $notificationsJson = file_get_contents($filePath);
         $this->notifications = json_decode($notificationsJson, JSON_OBJECT_AS_ARRAY);
         return $this->notifications;
+    }
+
+    private function downloadNotifications() {
+        $manager = new ResourceManager();
+        $manager->setStrategy(new DownloadNotifications(
+        'https://gtfsrt.renfe.com/alerts.json',
+        'alerts'));
+        $manager->fetch();
     }
 }
 

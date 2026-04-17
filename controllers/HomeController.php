@@ -1,11 +1,17 @@
 <?php
 
-// Calls the model
+// Calls the models
+require('../models/StationsModel.php');
 require('../models/NotificationsModel.php');
+
+$stations = new StationsModel();
+$stationsData = $stations->getStations();
+
 $notifications = new NotificationsModel();
 $notificationsData = $notifications->getNotifications();
 
 // Calls the view
-require('../views/inicio.php');
+
+require('../views/home.php');
 
 ?>
