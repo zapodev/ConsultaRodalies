@@ -3,6 +3,7 @@
 require_once(__DIR__.'/../includes/core/ResourceManager.php');
 require_once(__DIR__.'/../includes/strategies/DownloadNotifications.php');
 require_once(__DIR__.'/../config/config.php');
+require(__DIR__.'/../db/DBManager.php');
 
 class NotificationsModel {
     private $notifications;
@@ -18,7 +19,9 @@ class NotificationsModel {
         }
         $notificationsJson = file_get_contents($filePath);
         $this->notifications = json_decode($notificationsJson, JSON_OBJECT_AS_ARRAY);
-        return $this->notifications;
+        // Get just the Rodalies notifications
+        $validNotifications = $this->getValidNotifications($this->notifications);
+        return $validNotifications;
     }
 
     private function downloadNotifications() {
@@ -27,6 +30,44 @@ class NotificationsModel {
         'https://gtfsrt.renfe.com/alerts.json',
         'alerts'));
         $manager->fetch();
+    }
+
+    private function getValidNotifications($notificationsData) {
+        // Search the alerts in Rodalies
+        $notifications = array();
+        $validIds = $this->getValidRouteIds();
+        $entities = $notificationsData['entity'];
+        foreach ($entities as $entity) {
+            $alert = $entity['alert'];
+            if(!array_key_exists('informedEntity', $alert)) {
+                continue;
+            }
+            $routes = $alert['informedEntity'];
+            foreach($routes as $route) {
+                if(!array_key_exists('routeId',$route)){
+                    continue;
+                }
+                foreach($validIds as $validId) {
+                    if ($route['routeId'] == $validId['id']) {
+                        $notification = array(
+                            'id'=>$entity['id'],
+                            'descriptionTextCas'=>$alert['descriptionText']['translation'][0]['text'],
+                            'descriptionTextCat'=>$alert['descriptionText']['translation'][1]['text']
+                            );
+                        array_push($notifications, $notification);
+                        continue 3;
+                    }
+                }
+            }
+        }
+        return $notifications;
+    }
+
+    private function getValidRouteIds() {
+        $db = new DBManager();
+        $result = $db->query('SELECT id FROM routes LIMIT 2');
+        $validIds = $db->fetchALlRows($result);
+        return $validIds;
     }
 }
 
