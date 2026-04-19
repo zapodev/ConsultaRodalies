@@ -46,7 +46,7 @@ class DownloadStations extends DownloadResource implements DownloadStrategy{
         foreach ($links as $link) {
             // Primero buscar si el recurso tiene ".json" en el atributo "title"
             $url = $link->getAttribute('href');
-            if (str_contains($url,'/dataset/estaciones-rodalies-barcelona/resource/')) {
+            if (str_contains($url,'/dataset/'.$this->datasetName.'/resource/')) {
                 $resourceIDPosition = strrpos($url,'resource') + 9;
                 $resourceID = substr($url, $resourceIDPosition);
                 return $resourceID;
