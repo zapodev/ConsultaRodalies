@@ -3,6 +3,7 @@
 require_once(__DIR__.'/../includes/core/ResourceManager.php');
 require_once(__DIR__.'/../includes/strategies/DownloadStations.php');
 require_once(__DIR__.'/../config/config.php');
+require_once(__DIR__.'/../db/DBManager.php');
 
 class StationsModel {
     private $stations;
@@ -12,23 +13,29 @@ class StationsModel {
     }
 
     public function getStations() {
-        $filePath = CACHE_DIR. 'stations.json';
-        if (!file_exists($filePath)) {
+        if (!file_exists(CACHE_DIR. 'estaciones-listado-completo.json') ||
+            !file_exists(CACHE_DIR. 'estaciones-rodalies-barcelona.json')) {
             $this->downloadStations();
             }
-            $stationsJson = file_get_contents($filePath);
-        $this->stations = json_decode($stationsJson, true);
+        $db = new DBManager();
+        $result = $db->query('SELECT * FROM stations ORDER BY name ASC');
+        $this->stations = $db->fetchAllRows($result);
         return $this->stations;
         }
 
     private function downloadStations() {
         $manager = new ResourceManager();
+        // Descarga el lista completo
+        $manager->setStrategy(new DownloadStations(
+            'https://data.renfe.com/dataset/estaciones-listado-completo', 
+            'estaciones-listado-completo'));
+        $manager->fetch();
+        // Descarga el listado de las estaciones de Barcelona
         $manager->setStrategy(new DownloadStations(
             'https://data.renfe.com/dataset/estaciones-rodalies-barcelona', 
-            'stations'));
+            'estaciones-rodalies-barcelona'));
         $manager->fetch();
     }
-
 }
 
 ?>

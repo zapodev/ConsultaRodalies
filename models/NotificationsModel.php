@@ -3,7 +3,7 @@
 require_once(__DIR__.'/../includes/core/ResourceManager.php');
 require_once(__DIR__.'/../includes/strategies/DownloadNotifications.php');
 require_once(__DIR__.'/../config/config.php');
-require(__DIR__.'/../db/DBManager.php');
+require_once(__DIR__.'/../db/DBManager.php');
 
 class NotificationsModel {
     private $notifications;
