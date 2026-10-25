@@ -15,6 +15,7 @@ class DBManager extends SQLite3 {
         }
         return $data;
     }
+
 }
 
 ?>

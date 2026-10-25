@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+
+}
+
+body {
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+header {
+    padding: 1em;
+    position: 0;
+    background-color: #ee7c00;
+    display: flex;
+    justify-content: space-between;
+}
+
+header p {
+    padding: 0.5em;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: #c55b00;
+    color: #f2f2f2;
+    border-radius: 10px;
+}
+
+header p:hover {
+    background-color: #9e3b00;
+}
+
+#trip-info {
+    margin: 2em;
+}
+
+.centered-text {
+  text-align: center;
+}
+
+.trip-table {
+    padding: 2em;
+    text-align: center;
+    width: 50%;
+    max-width: 1400px;
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+
+/* Redondea los bordes de la tabla */
+.trip-table thead tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.trip-table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+.trip-table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}
+
+/* Colores */
+
+.table-title {
+    background-color: #ee7c00;
+    color: #f8f8f8;
+}
+
+.table-categories th {
+    background-color: #c55b00;
+    color: #F5EDFD;
+}
+/*
+.table-body td{
+    background-color: #E0E2DB;
+    color: #0E1116;
+}
+*/
+
+.table-body tr:nth-child(odd) {
+    background-color: #eacaa7;
+}
+
+.table-body tr:nth-child(even) {
+    background-color: #d2d4c8;
+}

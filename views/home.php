@@ -3,43 +3,91 @@
     <meta charset="UTF-8">
     <title>Consulta Rodalies</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
+    <link rel="stylesheet" type="text/css" href="../assets/css/home.css"
 <body>
-    <div id='trip-selector'>
+    <header>
         <h1>Consulta Rodalies</h1>
+        <nav>
+            <p>Bola</p>
+        </nav>
+    </header>
+    <div id='trip-selector'>
         <h3>Selecciona tu trayecto</h3>
-        <form action="../controllers/TripController.php" method="POST">
+        <br>
+        <form action="../controllers/TripController.php" method="POST" name="tripForm">
             <label for='originStationID'>Desde:</label>
             <select name="originStation" id="originStation">
-            <?php
-                foreach($stationsData as $station) {
-                    echo '<option value="'. $station['id']. '">'. $station['name']. '</option>';
-                }
-            ?>
+            <?php foreach ($stationsData as $station) {
+                echo '<option value="' .
+                    $station["id"] .
+                    '">' .
+                    $station["name"] .
+                    "</option>";
+            } ?>
             </select>
-
             <label for='destinationStation'>Hasta:</label>
             <select name="destinationStation" id="destinationStation">
+            <?php foreach ($stationsData as $station) {
+                echo '<option value="' .
+                    $station["id"] .
+                    '">' .
+                    $station["name"] .
+                    "</option>";
+            } ?>
+            </select>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+    <div class="vehicle-positions-selector">
+        <h2>Ubicación de los vehículos</h2>
+        <br>
+        <h3>Selecciona la línea que quieras consultar</h3>
+        <br>
+        <form action="../controllers/LineController.php" method="POST" name="lineForm">
+            <label for="lineID">Línea:</label>
+            <select name="lineName" id="lineName">
             <?php
-                foreach($stationsData as $station) {
-                    echo '<option value="'. $station['id']. '">'. $station['name']. '</option>';
+                foreach($linesShortName as $line) {
+                echo '<option value="'.
+                    $line['short_name'].
+                    '">'.
+                    $line['short_name'].
+                    "</option>";
                 }
+
             ?>
             </select>
             <button type="submit">Enviar</button>
         </form>
     </div>
-    <div>
-        <h2>Incidencias y avisos</h2>
-        <?php
-            foreach($notificationsData as $notification) {
-                echo '<div class="notification">
-                        <p>'. $notification['descriptionTextCas']. '</p>
-                        <p>'. $notification['descriptionTextCat']. '</p>
+    <div class="notifications">
+        <h2>Notificaciones</h2>
+        <div class="carousel">
+            <div class="group">
+                <?php foreach ($notificationsData as $notification) {
+                    echo '
+                    <div class="card">
+                        <div class="notification">
+                            <p>'. $notification["descriptionTextCas"]. '</p>
+                            <p>'. $notification["descriptionTextCat"]. '</p>
+                        </div>
                     </div>
                     <br>';
-            }
-        ?>
+                } ?>
+            </div>
+            <div aira-hidden class="group">
+                <?php foreach ($notificationsData as $notification) {
+                    echo '
+                    <div class="card">
+                        <div class="notification">
+                            <p>'. $notification["descriptionTextCas"]. '</p>
+                            <p>'. $notification["descriptionTextCat"]. '</p>
+                        </div>
+                    </div>
+                    <br>';
+                } ?>
+            </div>
+        </div>
     </div>
 </body>
 </html>

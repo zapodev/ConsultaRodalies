@@ -52,7 +52,7 @@ foreach($stations['records'] as $station) {
   $query->bindParam(':address', $station[5]);
   $query->bindParam(':postal_code', $station[6]);
   $query->bindParam(':population', $station[7]);
-  $query->bindParam(':province', $station[8]);
+  $query->bindParam(':province', strtoupper($station[8]));
   // Inserta los datos
   $query->execute();  
 }

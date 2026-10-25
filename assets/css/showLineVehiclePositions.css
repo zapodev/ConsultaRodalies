@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Oxygen,
+        Ubuntu,
+        Cantarell,
+        "Open Sans",
+        "Helvetica Neue",
+        sans-serif;
+    text-align: center;
+    background-color: #f2f2f2;
+}
+
+header {
+    padding: 1em;
+    margin-bottom: 1.5em;
+    background-color: #ee7c00;
+    display: flex;
+    justify-content: space-between;
+}
+
+header p {
+    padding: 0.5em;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: #c55b00;
+    color: #f2f2f2;
+    border-radius: 10px;
+}
+
+header p:hover {
+    background-color: #9e3b00;
+}
+
+.carousel-grid {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 2em 1fr 2em;
+    gap: 1em;
+}
+
+.carousel {
+    margin: 50px auto;
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    gap: 1em;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+}
+
+/* WebKit */
+.carousel::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.slide-arrow {
+    height: 4rem;
+    border: none;
+    cursor: pointer;
+    border-radius: .5em;
+}
+
+.slide-arrow:hover,
+.slide-arrow:focus {
+  background-color: #E6E6E6;
+}
+
+/* WebKit */
+.slides-container::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.card {
+    display: grid;
+    gap: 1em;
+    grid-template-columns: repeat(7, 1fr);
+    min-height: 15em;
+    padding: 1em;
+    background-color: #E6E6E6;
+    color: #000000;
+    font-size: 1rem;
+    border-radius: .5em;
+    scroll-snap-align: center;
+}
+
+.card div {
+    padding: 1em;
+}
+
+.vehicle-table{
+    text-align: start;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.vehicle-table, th, td {
+    padding: 0.5em;
+}
+
+/* Colors */
+
+.table-header {
+    background-color: #ee7c00;
+    color: #f8f8f8;
+}
+
+.table-category {
+    background-color: #e9ecef;
+}
+
+.table-title {
+    background-color: #dee2e6;
+}
+
+.table-category-title {
+    background-color: #343a40;
+    color: #f8f8f8;
+}
+
+.table-category-row:nth-child(odd) td{
+    background-color: #ced4da;
+}
+
+.table-category-row:nth-child(odd) th{
+    background-color: #adb5bd;
+}
+
+/* Redondea los bordes de la tabla */
+.vehicle-table thead tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.table-category:last-child tr:last-child th:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+.table-category:last-child tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}

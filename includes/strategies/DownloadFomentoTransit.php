@@ -6,6 +6,7 @@ require_once('DownloadResource.php');
 class DownloadFomentoTransit extends DownloadResource implements DownloadStrategy {
 
     public function download() {
+        $fileDir = CACHE_DIR. $this->datasetName;
         $filePath = CACHE_DIR. $this->datasetName. '.zip';
         // Starts the connection
         try {
@@ -19,8 +20,10 @@ class DownloadFomentoTransit extends DownloadResource implements DownloadStrateg
             // Close the connections
             curl_close($ch);
             fclose($outputFile);
-            // Unzip the outputfile
-            $this->unzipFile($filePath);
+            // Unzip the output files
+            // shell_exec("unzip -q {$filePath} {$filesToExtract} -d {$fileDir}");
+            shell_exec("unzip -q {$filePath} -d {$fileDir}");
+            $this->unzipFile($fileDir, $filePath);
             // Delete the configuration file
             unlink($filePath);
             shell_exec(__DIR__. '/../../utils/scripts/convert_txt_to_csv.sh');
@@ -31,11 +34,11 @@ class DownloadFomentoTransit extends DownloadResource implements DownloadStrateg
         }
     }
 
-    private function unzipFile($filePath) {
+    private function unzipFile($fileDir, $filePath) {
         $zip = new ZipArchive;
         $res = $zip->open($filePath);
         if ($res == TRUE) {
-            $zip->extractTo(CACHE_DIR. $this->datasetName);
+            $zip->extractTo($fileDir);
             $zip->close();
         }
     }

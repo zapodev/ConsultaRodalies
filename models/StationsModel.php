@@ -23,16 +23,23 @@ class StationsModel {
         return $this->stations;
         }
 
+    public function getSchedules() {
+        // Actualiza los horarios
+        // TO DO -> Los datos deberían actualizarse por cada consulta?
+        $db = new DBManager();
+        shell_exec('sqlite3 '. DB_PATH. ' < ../utils/scripts/import_stop_times.sql');
+    }
+
     private function downloadStations() {
         $manager = new ResourceManager();
         // Descarga el lista completo
         $manager->setStrategy(new DownloadStations(
-            'https://data.renfe.com/dataset/estaciones-listado-completo', 
+            'https://data.renfe.com/dataset/estaciones-listado-completo',
             'estaciones-listado-completo'));
         $manager->fetch();
         // Descarga el listado de las estaciones de Barcelona
         $manager->setStrategy(new DownloadStations(
-            'https://data.renfe.com/dataset/estaciones-rodalies-barcelona', 
+            'https://data.renfe.com/dataset/estaciones-rodalies-barcelona',
             'estaciones-rodalies-barcelona'));
         $manager->fetch();
     }
