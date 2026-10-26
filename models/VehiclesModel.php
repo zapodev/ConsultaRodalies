@@ -41,12 +41,13 @@ class VehiclesModel {
     }
 
     private function getRouteData($tripId) {
+        $tripId = "%{$tripId}%"; //Añade los "%" aquí para evitar problemas en la consulta
         $routeData = new stdClass();
         // Encuentra la id de la ruta(route) asociada al viaje(trip)
-        $query = $this->db->prepare('SELECT route_id FROM trips WHERE trip_id = :trip_id');
+        $query = $this->db->prepare('SELECT route_id FROM trips WHERE trip_id LIKE :trip_id');
         $query->bindParam(':trip_id', $tripId, SQLITE3_TEXT);
         $result = $query->execute();
-        $routeId = $this->db->fetchAllRows($result)[0]["route_id"];
+        $routeId = $this->db->fetchAllRows($result)[0]['route_id'];
 
         // Obtiene la información de la ruta en la base de datos
         $query = $this->db->prepare('SELECT long_name FROM routes WHERE id = :route_id');
