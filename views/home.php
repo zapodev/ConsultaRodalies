@@ -3,12 +3,14 @@
     <meta charset="UTF-8">
     <title>Consulta Rodalies</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="../assets/css/home.css"
+    <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
+        <!-- <a href="https://www.vecteezy.com/free-vector/city-map">City Map Vectors by Vecteezy</a> -->
 <body>
+    <div class="container">
     <header>
         <h1>Consulta Rodalies</h1>
         <nav>
-            <p>Bola</p>
+            <p id="map-button">Ver mapa</p>
         </nav>
     </header>
     <div id='trip-selector'>

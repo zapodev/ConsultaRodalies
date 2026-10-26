@@ -18,6 +18,26 @@ body {
         sans-serif;
 }
 
+.container {
+    position: relative;
+    height: 100vh;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: url('../vecteezy_line-scheme-of-roads-town-streets-on-the-plan-urban_65718323.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    opacity: 0.1;
+}
+
 header {
     padding: 1em;
     position: 0;
