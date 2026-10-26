@@ -91,5 +91,12 @@
             </div>
         </div>
     </div>
+<script>
+const homeButton = document.getElementById("map-button");
+
+homeButton.addEventListener("click", (event) => {
+    window.location.href = "../views/map.html";
+});
+</script>
 </body>
 </html>

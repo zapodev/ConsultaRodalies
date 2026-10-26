@@ -70,6 +70,19 @@ button {
     cursor: pointer;
 }
 
+header p {
+    padding: 0.5em;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: #c55b00;
+    color: #f2f2f2;
+    border-radius: 10px;
+}
+
+header p:hover {
+    background-color: #9e3b00;
+}
+
 #trip-selector {
     margin: 2em;
     padding: 1em;
