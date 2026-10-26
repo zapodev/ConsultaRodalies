@@ -8,7 +8,7 @@
     <header>
         <h1>Consulta Rodalies</h1>
         <nav>
-            <p>Volver</p>
+            <p id="home-button">Volver</p>
         </nav>
     </header>
     <div id="trip-info">
@@ -86,5 +86,12 @@
             </tbody>
         </table>
     </div>
+<script>
+const homeButton = document.getElementById("home-button");
+
+homeButton.addEventListener("click", (event) => {
+  window.location.href = "HomeController.php";
+});
+</script>
 </body>
 </html>
