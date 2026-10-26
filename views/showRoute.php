@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" type="text/css" href="../assets/css/showRoute.css">
 <body>
+    <div class="container">
     <header>
         <h1>Consulta Rodalies</h1>
         <nav>
@@ -85,6 +86,7 @@
                 </tr>
             </tbody>
         </table>
+    </div>
     </div>
 <script>
 const homeButton = document.getElementById("home-button");

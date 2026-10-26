@@ -4,7 +4,7 @@
     <title>Consulta Rodalies</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" type="text/css" href="../assets/css/home.css">
-        <!-- <a href="https://www.vecteezy.com/free-vector/city-map">City Map Vectors by Vecteezy</a> -->
+        <!-- Por Joan M. Borràs (<a href="https://ca.wikipedia.org/wiki/Usuari:Ebrenc" class="extiw" title="ca:Usuari:Ebrenc">ebrenc</a>), <a href="https://creativecommons.org/licenses/by-sa/2.5" title="Creative Commons Attribution-Share Alike 2.5">CC BY-SA 2.5</a>, <a href="https://commons.wikimedia.org/w/index.php?curid=1683167">Enlace</a> -->
 <body>
     <div class="container">
     <header>
