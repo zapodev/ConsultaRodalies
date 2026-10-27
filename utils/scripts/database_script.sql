@@ -29,6 +29,12 @@ CREATE TABLE IF NOT EXISTS stops (
     FOREIGN KEY (station_id) REFERENCES station (id)
 );
 
+CREATE VIEW IF NOT EXISTS v_stop_times
+AS
+SELECT *
+FROM stop_times
+WHERE trip_id LIKE '5%'; -- 5 porque la id de los viajes de Rodalies comienza siempre por este número
+
 INSERT INTO stations
 VALUES
     (72508,'SANTA PERPÈTUA DE MOGODA RIERA DE CALDES', 41.52633, 2.1865, 'Camí de la granja, S/N', 08130, 'SANTA PERPÈTUA DE MOGODA', 'BARCELONA'),
