@@ -29,11 +29,17 @@ CREATE TABLE IF NOT EXISTS stops (
     FOREIGN KEY (station_id) REFERENCES station (id)
 );
 
-CREATE VIEW IF NOT EXISTS v_stop_times
+CREATE VIEW IF NOT EXISTS v_stop_times_rodalies
 AS
 SELECT *
 FROM stop_times
 WHERE trip_id LIKE '5%'; -- 5 porque la id de los viajes de Rodalies comienza siempre por este número
+
+CREATE VIEW IF NOT EXISTS v_calendar_rodalies
+AS
+SELECT *
+FROM calendar
+WHERE service_id LIKE '5%'; -- 5 porque la id de los servicios de Rodalies comienza siempre por este número
 
 INSERT INTO stations
 VALUES
