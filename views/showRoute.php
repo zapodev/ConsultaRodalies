@@ -37,7 +37,8 @@
                 <tr>
                 <?php
                 // Estación de origen
-                $lineNames = [];
+                $tripLineNames = []; // Array general que almacena todos los nombres de las líneas para el viaje
+                $lineNames = []; // Array temporal que almacena los nombres de las líneas de origen, trasbordo y destino
                 echo '<td>'.
                     '<b>'.
                     $tripData['originStation']['data']['name'].
@@ -50,6 +51,8 @@
                     }
                     echo implode(", ",array_unique($lineNames));
                     echo'</td>';
+                // Añade los nombres de las líneas que pasan en la estación de origen al array general SIN duplicados
+                $tripLineNames['originStation'] = array_unique($lineNames);
                 // Si hay transbordo
                 if (isset($tripData['transfers'])) {
                     $lineNames = [];
@@ -67,6 +70,8 @@
                         echo implode(", ",array_unique($lineNames));
                         echo '</td>';
                     }
+                    // Añade los nombres de las línea que pasan en la estación de trasbordo al array general SIN duplicados
+                    $tripLineNames['transferStation'] = array_unique($lineNames);
                 }
                 // Estación de destino
                 $lineNames = [];
@@ -82,6 +87,8 @@
                     }
                     echo implode(", ",array_unique($lineNames));
                     echo'</td>';
+                // Añade los nombres de las línea que pasan en la estación de destino al array general SIN duplicados
+                $tripLineNames['destinationStation'] = array_unique($lineNames);
                 ?>
                 </tr>
             </tbody>
