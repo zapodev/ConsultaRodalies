@@ -9,4 +9,4 @@ CREATE TABLE IF NOT EXISTS trips(
     shape_id);
 
 .mode csv
-.import '../../../cache/fomento_transit/trips.csv' trips
+.import --skip 1 '../../../cache/fomento_transit/trips.csv' trips

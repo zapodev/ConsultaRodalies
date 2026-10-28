@@ -11,4 +11,4 @@ CREATE TABLE IF NOT EXISTS stop_times(
 La ubicación es relativa al script de PHP que ejecuta la sentencia.
 En este caso, es ../php/updateCache.php
 */
-.import '../../../cache/fomento_transit/stop_times.csv' stop_times
+.import --skip 1 '../../../cache/fomento_transit/stop_times.csv' stop_times

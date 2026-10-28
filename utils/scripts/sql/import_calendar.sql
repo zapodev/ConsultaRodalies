@@ -12,4 +12,4 @@ CREATE TABLE IF NOT EXISTS calendar(
     end_date);
 
 .mode csv
-.import '../../../cache/fomento_transit/calendar.csv' calendar
+.import --skip 1 '../../../cache/fomento_transit/calendar.csv' calendar
