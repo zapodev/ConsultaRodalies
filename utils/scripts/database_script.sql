@@ -29,11 +29,14 @@ CREATE TABLE IF NOT EXISTS stops (
     FOREIGN KEY (station_id) REFERENCES station (id)
 );
 
+DROP VIEW IF EXISTS v_stop_times_rodalies;
 CREATE VIEW IF NOT EXISTS v_stop_times_rodalies
 AS
-SELECT *
+SELECT stop_times.*, trips.route_id
 FROM stop_times
-WHERE trip_id LIKE '5%'; -- 5 porque la id de los viajes de Rodalies comienza siempre por este número
+INNER JOIN trips
+    ON stop_times.trip_id = trips.trip_id
+WHERE stop_times.trip_id LIKE '5%'; -- 5 porque la id de los viajes de Rodalies comienza siempre por este número
 
 CREATE VIEW IF NOT EXISTS v_calendar_rodalies
 AS
