@@ -47,10 +47,10 @@ header {
 }
 
 /* Select */
-select {
+select, ::picker(select) {
     appearance: base-select;
-    background-color: #f0ffff;
-    color: black;
+    background-color: #f5f5f5;
+    color: #000000;
 }
 
 button {
