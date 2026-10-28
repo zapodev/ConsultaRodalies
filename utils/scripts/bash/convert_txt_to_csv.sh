@@ -2,7 +2,7 @@
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 echo $SCRIPT_DIR
 
-filesDir="${SCRIPT_DIR}/../../cache/fomento_transit"
+filesDir="${SCRIPT_DIR}/../../../cache/fomento_transit"
 filesPath="${filesDir}/*.txt"
 
 if [ ! -d "$filesDir" ]; then

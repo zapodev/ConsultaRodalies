@@ -26,7 +26,8 @@ class DownloadFomentoTransit extends DownloadResource implements DownloadStrateg
             $this->unzipFile($fileDir, $filePath);
             // Delete the configuration file
             unlink($filePath);
-            shell_exec(__DIR__. '/../../utils/scripts/convert_txt_to_csv.sh');
+            shell_exec(__DIR__. '/../../utils/scripts/bash/convert_txt_to_csv.sh');
+            shell_exec(__DIR__. '/../../utils/scripts/bash/format_trips_csv.sh');
         } catch(Exception $e) {
             $logFile = fopen(ERROR_LOG_PATH,'w+');
             fwrite($logFile, $e);

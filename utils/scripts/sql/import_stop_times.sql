@@ -1,10 +1,13 @@
-DELETE FROM stop_times;
+DROP TABLE IF EXISTS stop_times;
 CREATE TABLE IF NOT EXISTS stop_times(
     trip_id,
     arrival_time,
     departure_time,
     stop_id,
-    stop_sequence);
+    stop_sequence,
+    FOREIGN KEY (trip_id) REFERENCES trips (trip_id),
+    FOREIGN KEY (stop_id) REFERENCES stops (id)
+);
 
 .mode csv
 /*

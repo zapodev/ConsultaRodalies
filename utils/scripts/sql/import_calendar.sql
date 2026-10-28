@@ -1,6 +1,6 @@
-DELETE FROM calendar;
+DROP TABLE IF EXISTS calendar;
 CREATE TABLE IF NOT EXISTS calendar(
-    service_id,
+    service_id PRIMARY KEY,
     monday,
     tuesday,
     wednesday,
