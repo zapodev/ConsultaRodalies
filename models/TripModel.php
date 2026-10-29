@@ -354,16 +354,7 @@ class TripModel
         // Elimina duplicados
         //$routesToDestination = array_unique($routesToDestination, SORT_REGULAR);
         return $routesToDestination;
-
     }
-
 }
-
-/*
-
-TO DO
-1. Encontrar qué líneas sirven para llegar a
-
-*/
 
 ?>
