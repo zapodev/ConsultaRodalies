@@ -270,27 +270,23 @@ class TripModel
     }
 
     public function getUpcomingTrains() {
+        $upcomingTrains = [];
         $stationSchedules = $this->getStationSchedules();
         // Encuentra los códigos de las líneas que circulan hoy
         $routeIds = $this->getTodayRouteCodes($stationSchedules);
         // Encuentra las ids de las líneas que van al destino
         $routeIdsToDestination = $this->findRoutesToDestination($routeIds);
         // Filtra los horarios por las ids que van al destino
-        $lineSchedulesToDestination = [];
-        // Dentro de lo horarios de la estación:
-        // Iteración 1: Busca los horarios de las líneas
-        // Iteración 2: Busca los horarios de cada línea
-        // Iteración 3: Busca los horarios de cada viaje de una línea
-        // Después, por cada
-        foreach ($stationSchedules as $linesSchedule) {
-            foreach ($linesSchedule as $lineSchedule) {
-                if (!in_array($lineSchedule['route_id'], $routeIdsToDestination)) {
-                    continue;
-                }
-                array_push($lineSchedulesToDestination, $lineSchedule);
+        $lineSchedulesToDestination = $this->lineSchedulesToDestination($stationSchedules, $routeIdsToDestination);
+        // Filtra por la hora a la que se consulta
+        $currentTime = time();
+        foreach ($lineSchedulesToDestination as $lineScheduleToDestination) {
+            if ($currentTime <= strtotime($lineScheduleToDestination['departure_time'])) {
+                array_push($upcomingTrains, $lineScheduleToDestination);
             }
         }
-        return $lineSchedulesToDestination;
+        return $upcomingTrains;
+
     }
 
     private function getTodayRouteCodes($stationSchedules) {
@@ -354,6 +350,22 @@ class TripModel
         // Elimina duplicados
         //$routesToDestination = array_unique($routesToDestination, SORT_REGULAR);
         return $routesToDestination;
+    }
+
+    private function lineSchedulesToDestination($stationSchedules, $routeIdsToDestination) {
+        $lineSchedulesToDestination = [];
+        // Dentro de lo horarios de la estación:
+        // 1. Busca los horarios de cada línea
+        foreach ($stationSchedules as $linesSchedule) {
+            // 2. Comprueba si la id de la línea está en $routeIdsToDestination
+            foreach ($linesSchedule as $lineSchedule) {
+                if (!in_array($lineSchedule['route_id'], $routeIdsToDestination)) {
+                    continue;
+                }
+                array_push($lineSchedulesToDestination, $lineSchedule);
+            }
+        }
+        return $lineSchedulesToDestination;
     }
 }
 
