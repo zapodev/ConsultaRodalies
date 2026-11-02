@@ -56,7 +56,7 @@ header p:hover {
   text-align: center;
 }
 
-.trip-table {
+.table {
     padding: 2em;
     text-align: center;
     width: 50%;
@@ -68,16 +68,16 @@ header p:hover {
 
 
 /* Redondea los bordes de la tabla */
-.trip-table thead tr:first-child th:first-child {
+.table thead tr:first-child th:first-child {
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
 }
 
-.trip-table tbody tr:last-child td:first-child {
+.table tbody tr:last-child td:first-child {
     border-bottom-left-radius: 10px;
 }
 
-.trip-table tbody tr:last-child td:last-child {
+.table tbody tr:last-child td:last-child {
     border-bottom-right-radius: 10px;
 }
 
@@ -100,9 +100,17 @@ header p:hover {
 */
 
 .table-body tr:nth-child(odd) {
-    background-color: #eacaa7;
+    background-color: #ffc9a3;
 }
 
 .table-body tr:nth-child(even) {
-    background-color: #d2d4c8;
+    background-color: #dca883;
+}
+
+#upcoming-trains tr:nth-child(odd) {
+    background-color: #b9c0bd;
+}
+
+#upcoming-trains tr:nth-child(even) {
+    background-color: #dfe0df;
 }

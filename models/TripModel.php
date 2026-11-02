@@ -279,12 +279,12 @@ class TripModel
         // Filtra los horarios por las ids que van al destino
         $lineSchedulesToDestination = $this->lineSchedulesToDestination($stationSchedules, $routeIdsToDestination);
         // Filtra por la hora a la que se consulta
-        $currentTime = time();
-        foreach ($lineSchedulesToDestination as $lineScheduleToDestination) {
-            if ($currentTime <= strtotime($lineScheduleToDestination['departure_time'])) {
-                array_push($upcomingTrains, $lineScheduleToDestination);
-            }
-        }
+        $upcomingTrains = $this->filterSchedulesByCurrentTime($lineSchedulesToDestination);
+        // Ordena las líneas acorde a la hora de llegada
+        $upcomingTrains = $this->sortArrayByColumn($upcomingTrains, 'arrival_time');
+        //$arrivalTime = array_column($upcomingTrains, 'arrival_time');
+        //array_multisort($arrivalTime, $upcomingTrains);
+
         return $upcomingTrains;
 
     }
@@ -366,6 +366,28 @@ class TripModel
             }
         }
         return $lineSchedulesToDestination;
+    }
+
+    private function filterSchedulesByCurrentTime($lineSchedulesToDestination) {
+        $upcomingTrains = [];
+        $currentTime = time();
+        foreach ($lineSchedulesToDestination as $lineScheduleToDestination) {
+            if ($currentTime <= strtotime($lineScheduleToDestination['departure_time'])) {
+                // Busca los nombres de las líneas
+                $lineData = $this->getLineData($lineScheduleToDestination['route_id']);
+                $lineScheduleToDestination['short_name'] = $lineData['short_name'];
+                $lineScheduleToDestination['long_name'] = $lineData['long_name'];
+                array_push($upcomingTrains, $lineScheduleToDestination);
+            }
+        }
+        return $upcomingTrains;
+    }
+
+    private function sortArrayByColumn($array, $column) {
+        $newArray = $array;
+        $columnArray = array_column($newArray, $column);
+        array_multisort($columnArray, $newArray);
+        return $newArray;
     }
 }
 

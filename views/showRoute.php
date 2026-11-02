@@ -18,7 +18,7 @@
         $title = (isset($tripData)) ? 'Ruta encontrada' : 'Ruta no encontrada';
         echo '<h1 class="centered-text">'.$title.'</h1>';
         ?>
-        <table class="trip-table">
+        <table class="table">
             <thead>
                 <tr>
                     <th class="table-title" colspan="4">Viaje</th>
@@ -94,6 +94,37 @@
             </tbody>
         </table>
     </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th colspan="3" class="table-title">Próximos trenes</th>
+            </tr>
+        </thead>
+        <tbody class="table-body" id="upcoming-trains">
+            <?php
+            if (!empty($upcomingTrains)) {
+                echo '
+                <tr class="table-categories">
+                    <th>Ruta</th>
+                    <th>Dirección</th>
+                    <th>Hora</th>
+                </tr>';
+                foreach ($upcomingTrains as $upcomingTrain) {
+                    echo '<tr>
+                        <td>'. $upcomingTrain['short_name']. '</td>
+                        <td>'. explode(' - ',$upcomingTrain['long_name'])[1] .'</td>
+                        <td>'. $upcomingTrain['arrival_time']. '</td>
+                    </tr>';
+                }
+            } else {
+                echo '<tr>
+                    <td>No hay trenes planificados para hoy</td>
+                    </tr>';
+            }
+
+            ?>
+        </tbody>
+    </table>
     </div>
 <script>
 const homeButton = document.getElementById("home-button");
