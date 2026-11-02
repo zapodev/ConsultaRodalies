@@ -95,7 +95,7 @@
 const homeButton = document.getElementById("map-button");
 
 homeButton.addEventListener("click", (event) => {
-    window.location.href = "../views/map.html";
+    window.location.href = "https://rodalies.gencat.cat/web/.content/00_home/04_mapes/mapa_xarxa_rodalies_catalunya.pdf";
 });
 </script>
 </body>
