@@ -12,30 +12,27 @@
             <p id="home-button">Volver</p>
         </nav>
     </header>
-    <div id="trip-info">
-        <?php
-        // Título
-        $title = (isset($tripData)) ? 'Ruta encontrada' : 'Ruta no encontrada';
-        echo '<h1 class="centered-text">'.$title.'</h1>';
-        ?>
+    <div class="trip-info">
+    <?php
+    if (!empty($tripData)) {
+        echo '
+        <h1 class="centered-text">Ruta encontrada</h1>
         <table class="table">
             <thead>
                 <tr>
                     <th class="table-title" colspan="4">Viaje</th>
                 </tr>
                 <tr class="table-categories">
-                    <th>Origen</th>
-                    <?php
+                    <th>Origen</th>';
                     if (isset($tripData['transfers'])) {
                         echo '<th>Transbordo</th>';
                     }
-                    ?>
+                echo '
                     <th>Destino</th>
                 </tr>
             </thead>
             <tbody id="trip-data" class="table-body">
-                <tr>
-                <?php
+                <tr>';
                 // Estación de origen
                 $tripLineNames = []; // Array general que almacena todos los nombres de las líneas para el viaje
                 $lineNames = []; // Array temporal que almacena los nombres de las líneas de origen, trasbordo y destino
@@ -89,49 +86,49 @@
                     echo'</td>';
                 // Añade los nombres de las línea que pasan en la estación de destino al array general SIN duplicados
                 $tripLineNames['destinationStation'] = array_unique($lineNames);
-                ?>
+                echo '
                 </tr>
             </tbody>
         </table>
-    </div>
-    <table class="table">
-        <thead>
-            <tr>
-                <th colspan="3" class="table-title">Próximos trenes</th>
-            </tr>
-        </thead>
-        <tbody class="table-body" id="upcoming-trains">
-            <?php
-            if (!empty($upcomingTrains)) {
-                echo '
-                <tr class="table-categories">
-                    <th>Ruta</th>
-                    <th>Dirección</th>
-                    <th>Hora</th>
-                </tr>';
-                foreach ($upcomingTrains as $upcomingTrain) {
+        </div>
+        <div class="upcoming-trains">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th colspan="3" class="table-title">Próximos trenes</th>
+                    </tr>
+                </thead>
+                <tbody class="table-body" id="upcoming-trains">';
+                if (!empty($upcomingTrains)) {
+                    echo '
+                    <tr class="table-categories">
+                        <th>Ruta</th>
+                        <th>Dirección</th>
+                        <th>Hora</th>
+                    </tr>';
+                    foreach ($upcomingTrains as $upcomingTrain) {
+                        echo '<tr>
+                            <td><b>'. $upcomingTrain['short_name']. '</b></td>
+                            <td>'. explode(' - ',$upcomingTrain['long_name'])[1] .'</td>
+                            <td>'. $upcomingTrain['arrival_time']. '</td>
+                        </tr>';
+                    }
+                } else {
                     echo '<tr>
-                        <td>'. $upcomingTrain['short_name']. '</td>
-                        <td>'. explode(' - ',$upcomingTrain['long_name'])[1] .'</td>
-                        <td>'. $upcomingTrain['arrival_time']. '</td>
-                    </tr>';
+                        <td>No hay trenes planificados para hoy</td>
+                        </tr>';
                 }
-            } else {
-                echo '<tr>
-                    <td>No hay trenes planificados para hoy</td>
-                    </tr>';
-            }
-
-            ?>
-        </tbody>
-    </table>
+                echo '
+                </tbody>
+            </table>
+        </div>';
+    } else {
+        echo '
+        <h1 class="centered-text">Ruta no encontrada</h1>
+        ';
+    }
+    ?>
     </div>
-<script>
-const homeButton = document.getElementById("home-button");
-
-homeButton.addEventListener("click", (event) => {
-  window.location.href = "HomeController.php";
-});
-</script>
+    <script src="../assets/js/homeButton.js"></script>
 </body>
 </html>
