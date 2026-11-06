@@ -9,7 +9,7 @@ if (!file_exists(CACHE_DIR. 'estaciones-listado-completo.json') ||
   !file_exists(CACHE_DIR. 'estaciones-listado-completo.json')) {
   $logger = new logger();
   $logger->error('stations.json does not exist');
-  exit; 
+  exit;
   }
 
 $db = new DBManager();
@@ -29,7 +29,6 @@ foreach($stations['records'] as $station) {
       id,
       name,
       latitude,
-      length,
       address,
       postal_code,
       population,
@@ -38,7 +37,6 @@ foreach($stations['records'] as $station) {
       :id,
       :name,
       :latitude,
-      :length,
       :address,
       :postal_code,
       :population,
@@ -52,9 +50,10 @@ foreach($stations['records'] as $station) {
   $query->bindParam(':address', $station[5]);
   $query->bindParam(':postal_code', $station[6]);
   $query->bindParam(':population', $station[7]);
-  $query->bindParam(':province', strtoupper($station[8]));
+  $population = strtoupper($station[8]);
+  $query->bindParam(':province', $population);
   // Inserta los datos
-  $query->execute();  
+  $query->execute();
 }
 
 function getMergedStations() {
