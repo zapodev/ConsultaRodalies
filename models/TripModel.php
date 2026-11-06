@@ -2,6 +2,8 @@
 
 require_once __DIR__ . "/../config/config.php";
 require_once __DIR__ . "/../db/DBManager.php";
+require_once __DIR__ . "/../models/StationsModel.php";
+require_once __DIR__ . "/../models/LinesModel.php";
 
 class TripModel
 {
@@ -29,8 +31,10 @@ class TripModel
     private function calculateRoute()
     {
         $line = [];
-        $originStationLines = $this->getStationLines($this->originStation);
-        $destinationStationLines = $this->getStationLines(
+        $stationModel = new StationsModel();
+        $lineModel = new LinesModel();
+        $originStationLines = $stationModel->getStationLines($this->originStation);
+        $destinationStationLines = $stationModel->getStationLines(
             $this->destinationStation
         );
         // CASO 1: buscar si las estaciones tienen una línea en común
@@ -44,16 +48,16 @@ class TripModel
             // Consigue la información de las líneas
             $linesData = [];
             foreach ($stationsCommonLines as $line) {
-                array_push($linesData, $this->getLineData($line));
+                array_push($linesData, $lineModel->getLineData($line));
             }
             // Devuelve la información de la ruta
             $this->routeData = [
                 "originStation" => [
-                    "data" => $this->getStationData($this->originStation),
+                    "data" => $stationModel->getStationData($this->originStation),
                     "lines" => $linesData,
                 ],
                 "destinationStation" => [
-                    "data" => $this->getStationData($this->destinationStation),
+                    "data" => $stationModel->getStationData($this->destinationStation),
                     "lines" => $linesData,
                 ],
             ];
@@ -65,18 +69,18 @@ class TripModel
         // Por cada línea, se hace un intento
         $this->routeData = [
             "originStation" => [
-                "data" => $this->getStationData($this->originStation),
-                "lines" => [$this->getLineData($line)],
+                "data" => $stationModel->getStationData($this->originStation),
+                "lines" => [$lineModel->getLineData($line)],
             ],
             "destinationStation" => [
-                "data" => $this->getStationData($this->destinationStation),
+                "data" => $stationModel->getStationData($this->destinationStation),
                 "lines" => [],
             ],
             "transfers" => [],
         ];
         foreach ($originStationLines as $line) {
             // Se preparan los datos de la línea
-            $this->routeData["originStation"]["lines"] = [$this->getLineData($line)];
+            $this->routeData["originStation"]["lines"] = [$lineModel->getLineData($line)];
             // Busca las estaciones con transbordos
             $stationsWithTransfer = $this->getTransferStations($line);
             // Si no hay estaciones con transbordos en la línea, se pasa a otra
@@ -86,7 +90,7 @@ class TripModel
             // Por cada estación con transbordo
             foreach ($stationsWithTransfer as $station) {
                 // Se comprueba si existe una línea en común con la estación de destino
-                $stationLines = $this->getStationLines($station["station_id"]);
+                $stationLines = $stationModel->getStationLines($station["station_id"]);
                 $stationsCommonLines = array_intersect(
                     $stationLines,
                     $destinationStationLines,
@@ -94,7 +98,7 @@ class TripModel
                 // Si existe:
                 if (count($stationsCommonLines) != 0) {
                     // Añade la id de la estación de trasbordo a la variable de la clase
-                    $this->transferStation = ($this->getStationData($station["station_id"]))['id'];
+                    $this->transferStation = ($stationModel->getStationData($station["station_id"]))['id'];
                     // Se añaden las líneas en común a los datos de la ruta
                     $this->routeData["destinationStation"][
                         "lines"
@@ -102,7 +106,7 @@ class TripModel
                     // Datos del transbordo
                     $data = [
                         "station" => [
-                            "data" => $this->getStationData(
+                            "data" => $stationModel->getStationData(
                                 $station["station_id"],
                             ),
                         ],
@@ -111,7 +115,7 @@ class TripModel
                     ];
                     // Consigue los datos de cada línea en común
                     foreach ($stationsCommonLines as $line) {
-                        array_push($data["lines"], $this->getLineData($line));
+                        array_push($data["lines"], $lineModel->getLineData($line));
                     }
                     // Añade las líneas en común a la estación de destino
                     $this->routeData["destinationStation"]["lines"] = $data["lines"];
@@ -122,33 +126,6 @@ class TripModel
                 }
             }
         }
-    }
-
-    private function getStationLines($stationId)
-    {
-        $query = $this->db->prepare(
-            "SELECT route_id FROM stops WHERE station_id = :station_id",
-        );
-        $query->bindParam(":station_id", $stationId, SQLITE3_INTEGER);
-        $result = $query->execute();
-        $stationLines = $this->db->fetchAllRows($result);
-        // Limpia el resultado
-        $lines = [];
-        foreach ($stationLines as $line) {
-            array_push($lines, $line["route_id"]);
-        }
-        return $lines;
-    }
-
-    private function getStationData($stationId)
-    {
-        $query = $this->db->prepare(
-            "SELECT * FROM stations WHERE id = :station_id",
-        );
-        $query->bindParam(":station_id", $stationId, SQLITE3_INTEGER);
-        $result = $query->execute();
-        $stationData = $this->db->fetchAllRows($result);
-        return $stationData[0];
     }
 
     private function getTransferStations($lineId)
@@ -183,7 +160,7 @@ class TripModel
         return $lineData[0];
     }
 
-    public function getStationSchedules() {
+    public function getTripSchedules() {
         $stationSchedules = [];
         // Consigue la información del viaje
         // En caso de que no exista información en la ruta, llama a la función getTrip()
@@ -193,7 +170,8 @@ class TripModel
         // Consigue los nombres de las rutas que pasan en la estación de origen, trasbordo y destino
         $tripLineNames = $this->getTripLineNames();
         // Consigue el código correspondiente al día
-        $dayCode = $this->getDayCode();
+        $calendarModel = new CalendarModel();
+        $dayCode = $calendarModel->getDayCode();
         // Busca el horario de las líneas que pasan por la estación de origen
         foreach ($tripLineNames['originStation'] as $originStationLineName) {
             $lineSchedule = $this->findLineScheduleAtStation(
@@ -238,24 +216,9 @@ class TripModel
         return $tripLineNames;
     }
 
-    private function getDayCode() {
-        // El dayCode siempre será la fecha (Y-m-d) pero sin los guiones
-        $date = date('Y-m-d');
-        $startDate = str_replace('-','',$date);
-        $query = $this->db->prepare('
-            SELECT service_id
-            FROM v_calendar_rodalies
-            WHERE start_date = :start_date
-        ');
-        $query->bindParam(':start_date', $startDate, SQLITE3_TEXT);
-        $result = $query->execute();
-        $dayCodeArray = $this->db->fetchAllRows($result);
-        $dayCode = $dayCodeArray[0]['service_id'];
-        return $dayCode;
-    }
-
     private function findLineScheduleAtStation($lineName, $stationId, $dayCode) {
         // tripId siempre es: [dayCode]...[lineName]
+        $calendarModel = new CalendarModel();
         $tripId = "{$dayCode}%{$lineName}";
         $query = $this->db->prepare('
             SELECT *
@@ -270,14 +233,15 @@ class TripModel
     }
 
     public function getUpcomingTrains() {
+        $calendarModel = new CalendarModel();
         $upcomingTrains = [];
-        $stationSchedules = $this->getStationSchedules();
+        $tripSchedules = $this->getTripSchedules();
         // Encuentra los códigos de las líneas que circulan hoy
-        $routeIds = $this->getTodayRouteCodes($stationSchedules);
+        $routeIds = $this->getTodayRouteCodes($tripSchedules);
         // Encuentra las ids de las líneas que van al destino
         $routeIdsToDestination = $this->findRoutesToDestination($routeIds);
         // Filtra los horarios por las ids que van al destino
-        $lineSchedulesToDestination = $this->lineSchedulesToDestination($stationSchedules, $routeIdsToDestination);
+        $lineSchedulesToDestination = $this->findLineSchedulesToDestination($tripSchedules, $routeIdsToDestination);
         // Filtra por la hora a la que se consulta
         $upcomingTrains = $this->filterSchedulesByCurrentTime($lineSchedulesToDestination);
         // Ordena las líneas acorde a la hora de llegada
@@ -289,9 +253,9 @@ class TripModel
 
     }
 
-    private function getTodayRouteCodes($stationSchedules) {
+    private function getTodayRouteCodes($tripSchedules) {
         $routeIds = [];
-        foreach ($stationSchedules as $lineSchedule) {
+        foreach ($tripSchedules as $lineSchedule) {
             if (empty($lineSchedule)) {
                 continue;
             }
@@ -352,11 +316,11 @@ class TripModel
         return $routesToDestination;
     }
 
-    private function lineSchedulesToDestination($stationSchedules, $routeIdsToDestination) {
+    private function findLineSchedulesToDestination($tripSchedules, $routeIdsToDestination) {
         $lineSchedulesToDestination = [];
         // Dentro de lo horarios de la estación:
         // 1. Busca los horarios de cada línea
-        foreach ($stationSchedules as $linesSchedule) {
+        foreach ($tripSchedules as $linesSchedule) {
             // 2. Comprueba si la id de la línea está en $routeIdsToDestination
             foreach ($linesSchedule as $lineSchedule) {
                 if (!in_array($lineSchedule['route_id'], $routeIdsToDestination)) {
@@ -369,12 +333,13 @@ class TripModel
     }
 
     private function filterSchedulesByCurrentTime($lineSchedulesToDestination) {
+        $lineModel = new LinesModel();
         $upcomingTrains = [];
         $currentTime = time();
         foreach ($lineSchedulesToDestination as $lineScheduleToDestination) {
             if ($currentTime <= strtotime($lineScheduleToDestination['departure_time'])) {
                 // Busca los nombres de las líneas
-                $lineData = $this->getLineData($lineScheduleToDestination['route_id']);
+                $lineData = $lineModel->getLineData($lineScheduleToDestination['route_id']);
                 $lineScheduleToDestination['short_name'] = $lineData['short_name'];
                 $lineScheduleToDestination['long_name'] = $lineData['long_name'];
                 array_push($upcomingTrains, $lineScheduleToDestination);

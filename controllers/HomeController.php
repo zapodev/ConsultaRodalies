@@ -1,10 +1,11 @@
 <?php
+ini_set('display_errors', 1);
 
 // Calls the models
 require "../models/StationsModel.php";
 require "../models/NotificationsModel.php";
 require "../models/VehiclesModel.php";
-require "../models/LinesModel.php";
+require_once "../models/LinesModel.php";
 //require "../models/VehiclePositionsModel.php";
 
 $stations = new StationsModel();

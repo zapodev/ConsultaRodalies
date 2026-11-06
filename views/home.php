@@ -14,7 +14,7 @@
         </nav>
     </header>
     <div id='trip-selector'>
-        <h3>Selecciona tu trayecto</h3>
+        <h2>Selecciona tu trayecto</h2>
         <br>
         <form action="../controllers/TripController.php" method="POST" name="tripForm">
             <label for='originStationID'>Desde:</label>
@@ -29,6 +29,21 @@
             </select>
             <label for='destinationStation'>Hasta:</label>
             <select name="destinationStation" id="destinationStation">
+            <?php foreach ($stationsData as $station) {
+                echo '<option value="' .
+                    $station["id"] .
+                    '">' .
+                    $station["name"] .
+                    "</option>";
+            } ?>
+            </select>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+    <div>
+        <h2>Consulta una estación</h2>
+        <form action="../controllers/StationController.php" method="POST" name="tripForm">
+            <select name="stationToCheck" id="stationToCheck">
             <?php foreach ($stationsData as $station) {
                 echo '<option value="' .
                     $station["id"] .
