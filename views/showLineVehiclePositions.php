@@ -92,13 +92,7 @@
         </button>
     </div>
     </div>
-    <script>
-    const homeButton = document.getElementById("home-button");
-
-    homeButton.addEventListener("click", (event) => {
-      window.location.href = "HomeController.php";
-    });
-    </script>
+    <script src="../assets/js/homeButton.js"></script>
     <script src="../assets/js/carousel.js" type="text/javascript"></script>
 </body>
 </html>
