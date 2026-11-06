@@ -1,6 +1,5 @@
 * {
     margin: 0;
-
 }
 
 body {
@@ -48,8 +47,20 @@ header p:hover {
     background-color: #9e3b00;
 }
 
-#trip-info {
-    margin: 2em;
+.trip-info, .upcoming-trains {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.trip-info {
+    margin-top: 2em;
+}
+
+.table-title {
+    text-align: center;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
 }
 
 .centered-text {
@@ -57,13 +68,18 @@ header p:hover {
 }
 
 .table {
-    padding: 2em;
-    text-align: center;
-    width: 50%;
-    max-width: 1400px;
-    margin: 0 auto;
+    text-align: left;
+    padding: 2em 20%;
+    color: #000000;
+    font-size: 1rem;
+    border-radius: 0.5em;
     border-collapse: separate;
     border-spacing: 0;
+}
+
+.table-body td, th{
+    padding-left: 0.5em;
+    padding-right: 0.5em;
 }
 
 
@@ -92,25 +108,29 @@ header p:hover {
     background-color: #c55b00;
     color: #F5EDFD;
 }
-/*
-.table-body td{
-    background-color: #E0E2DB;
-    color: #0E1116;
+
+.upcoming-trains .table-title {
+    background-color: #343a40;
+    color: #f8f8f8;
 }
-*/
+
+.upcoming-trains th {
+    background-color: #7c838a;
+    color: #f8f8f8;
+}
 
 .table-body tr:nth-child(odd) {
-    background-color: #ffc9a3;
+    background-color: #ffe9cf;
 }
 
 .table-body tr:nth-child(even) {
-    background-color: #dca883;
+    background-color: #ffc9a3;
 }
 
 #upcoming-trains tr:nth-child(odd) {
-    background-color: #b9c0bd;
+    background-color: #e9ecef;
 }
 
 #upcoming-trains tr:nth-child(even) {
-    background-color: #dfe0df;
+    background-color: #dee2e6;
 }
