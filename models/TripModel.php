@@ -348,12 +348,4 @@ class TripModel
         return $upcomingTrains;
     }
 
-    private function sortArrayByColumn($array, $column) {
-        $newArray = $array;
-        $columnArray = array_column($newArray, $column);
-        array_multisort($columnArray, $newArray);
-        return $newArray;
-    }
-}
-
 ?>
