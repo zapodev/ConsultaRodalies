@@ -1,8 +1,8 @@
 <?php
 
-require_once(__DIR__.'/../../config/config.php');
-require_once(__DIR__.'/../../includes/logger.php');
-require_once(__DIR__.'/../../db/DBManager.php');
+require_once(__DIR__.'/../../../config/config.php');
+require_once(__DIR__.'/../../../includes/logger.php');
+require_once(__DIR__.'/../../../db/DBManager.php');
 
 $file = fopen(CACHE_DIR. 'fomento_transit/routes.csv', 'r');
 if (!$file) {

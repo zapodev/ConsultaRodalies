@@ -1,8 +1,8 @@
 <?php
 
-require_once(__DIR__.'/../../config/config.php');
-require_once(__DIR__.'/../../includes/logger.php');
-require_once(__DIR__.'/../../db/DBManager.php');
+require_once(__DIR__.'/../../../config/config.php');
+require_once(__DIR__.'/../../../includes/logger.php');
+require_once(__DIR__.'/../../../db/DBManager.php');
 
 // Comprueba que existan los archivos con las estaciones
 if (!file_exists(CACHE_DIR. 'estaciones-listado-completo.json') ||

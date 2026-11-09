@@ -11,10 +11,15 @@ downloadStations();
 downloadVehiclePositions();
 downloadNotifications();
 downloadFomentoTransit();
+
+// Ejecuta los scripts de PHP necesarios
+//shell_exec('php '. __DIR__. '/insertRoutes.php');
+//shell_exec('php '. __DIR__. '/insertStations.php');
 // Ejecuta los scripts de SQL
 shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/import_stop_times.sql"');
 shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/import_trips.sql"');
 shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/import_calendar.sql"');
+shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/update_stations.sql"');
 
 function downloadStations() {
     $manager = new ResourceManager();
