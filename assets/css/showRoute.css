@@ -154,3 +154,22 @@ table {
 #upcoming-trains tr:nth-child(even) {
     background-color: #dee2e6;
 }
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #000000;
+    cursor: pointer;
+    font: inherit;
+    font-weight: bold;
+}
+
+.link:hover {
+    color: #580000;
+}
