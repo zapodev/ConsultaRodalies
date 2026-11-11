@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../config/config.php";
 require_once __DIR__ . "/../db/DBManager.php";
+require_once __DIR__ . "/../utils/ArrayHelper.php";
 require_once __DIR__ . "/../models/StationsModel.php";
 require_once __DIR__ . "/../models/LinesModel.php";
 
@@ -245,7 +246,7 @@ class TripModel
         // Filtra por la hora a la que se consulta
         $upcomingTrains = $this->filterSchedulesByCurrentTime($lineSchedulesToDestination);
         // Ordena las líneas acorde a la hora de llegada
-        $upcomingTrains = $this->sortArrayByColumn($upcomingTrains, 'arrival_time');
+        $upcomingTrains = ArrayHelper::sortArrayByColumn($upcomingTrains, 'arrival_time');
         //$arrivalTime = array_column($upcomingTrains, 'arrival_time');
         //array_multisort($arrivalTime, $upcomingTrains);
 
@@ -347,5 +348,7 @@ class TripModel
         }
         return $upcomingTrains;
     }
+
+}
 
 ?>
