@@ -57,6 +57,7 @@ header p:hover {
     margin-top: 2em;
 }
 
+
 .table-title {
     text-align: center;
     padding-left: 0.5em;
@@ -82,6 +83,25 @@ header p:hover {
     padding-right: 0.5em;
 }
 
+/* Shadow */
+
+table {
+    transition: filter 0.3s ease;
+}
+
+.trip-table:hover {
+    filter: drop-shadow(0 0px 15px rgba(197,91,0,0.5));
+}
+
+.upcoming-trains-table:hover {
+    filter: drop-shadow(0 0px 15px  rgba(11,18,24,0.5));
+}
+
+.upcoming-trains tr:hover td {
+    background-color: #a4abb2;
+    color: #fafafa;
+    cursor: pointer;
+}
 
 /* Redondea los bordes de la tabla */
 .table thead tr:first-child th:first-child {

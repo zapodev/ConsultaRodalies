@@ -17,8 +17,8 @@
     if (!empty($tripData)) {
         echo '
         <h1 class="centered-text">Ruta encontrada</h1>
-        <table class="table">
-            <thead>
+        <table class="trip-table table">
+            <thead class="box">
                 <tr>
                     <th class="table-title" colspan="4">Viaje</th>
                 </tr>
@@ -92,7 +92,7 @@
         </table>
         </div>
         <div class="upcoming-trains">
-            <table class="table">
+            <table class="upcoming-trains-table table">
                 <thead>
                     <tr>
                         <th colspan="3" class="table-title">Próximos trenes</th>
