@@ -42,6 +42,6 @@ UPDATE routes SET long_name = 'LA GARRIGA - RIPOLL' WHERE id = '51T0128R3';
 UPDATE routes SET long_name = 'FIGARÓ - LA  TOR DE QUEROL-ENVEIG' WHERE id = '51T0033R3';
 UPDATE routes SET long_name = 'LA  TOR DE QUEROL-ENVEIG - FIGARÓ' WHERE id = '51T0034R3';
 UPDATE routes SET long_name = 'RIBES DE FRESER - LA MOLINA' WHERE id = '51T0046R3';
-UPDATE routes SET long_name = 'GIRONA - ' WHERE id = '51T0120R11';
+UPDATE routes SET long_name = 'GIRONA - BARCELONA-SANT ANDREU' WHERE id = '51T0120R11';
 UPDATE routes SET long_name = 'BARCELONA-ESTACIÓ DE FRANÇA - MORA LA NOVA' WHERE id = '51T0163R15';
 --UPDATE routes SET long_name = '' WHERE id = '';
