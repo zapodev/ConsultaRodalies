@@ -36,13 +36,15 @@
                 // Estación de origen
                 $tripLineNames = []; // Array general que almacena todos los nombres de las líneas para el viaje
                 $lineNames = []; // Array temporal que almacena los nombres de las líneas de origen, trasbordo y destino
-                echo '<td>'.
-                    '<b>'.
-                    $tripData['originStation']['data']['name'].
-                    '</b>'.
-                    '<br>'.
-                    'Línea:'.
-                    '<br>';
+                echo '<td>
+                    <form action="../controllers/StationController.php" method="POST" style="display:inline">
+                        <input type="hidden" name="stationToCheck" value="'. $tripData['originStation']['data']['id']. '">
+                        <button type="submit" class="link">'. htmlspecialchars($tripData['originStation']['data']['name']). '</button>
+                    </form>
+                    </a>
+                    <br>
+                    Línea:
+                    <br>';
                     foreach($tripData['originStation']['lines'] as $line) {
                         $lineNames[] = $line['short_name'];
                     }
@@ -54,13 +56,14 @@
                 if (isset($tripData['transfers'])) {
                     $lineNames = [];
                     foreach($tripData['transfers'] as $transfer) {
-                        echo '<td>'.
-                            '<b>'.
-                            $transfer['station']['data']['name'].
-                            '</b>'.
-                            '<br>'.
-                            'Línea:'.
-                            '<br>';
+                        echo '<td>
+                            <form action="../controllers/StationController.php" method="POST" style="display:inline">
+                                <input type="hidden" name="stationToCheck" value="'. $transfer['station']['data']['id']. '">
+                                <button type="submit" class="link">'. htmlspecialchars($transfer['station']['data']['name']). '</button>
+                            </form>
+                            <br>
+                            Línea:
+                            <br>';
                         foreach($transfer['lines'] as $line) {
                             $lineNames[] = $line['short_name'];
                         }
@@ -72,13 +75,14 @@
                 }
                 // Estación de destino
                 $lineNames = [];
-                echo '<td>'.
-                    '<b>'.
-                    $tripData['destinationStation']['data']['name'].
-                    '</b>'.
-                    '<br>'.
-                    'Línea:'.
-                    '<br>';
+                echo '<td>
+                    <form action="../controllers/StationController.php" method="POST" style="display:inline">
+                        <input type="hidden" name="stationToCheck" value="'. $tripData['destinationStation']['data']['id']. '">
+                        <button type="submit" class="link">'. htmlspecialchars($tripData['destinationStation']['data']['name']). '</button>
+                    </form>
+                    <br>
+                    Línea:
+                    <br>';
                     foreach($tripData['destinationStation']['lines'] as $line) {
                             $lineNames[] = $line['short_name'];
                     }
