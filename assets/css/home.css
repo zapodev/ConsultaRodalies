@@ -83,7 +83,21 @@ header p:hover {
     background-color: #9e3b00;
 }
 
-#trip-selector {
+/* Shadow */
+
+.box {
+    transition: box-shadow 0.3s ease;
+}
+
+.box:hover {
+    box-shadow: 0 0 20px #a3afb7;
+}
+
+.trip-selector:hover {
+    box-shadow: 0 0 20px #0b1218;
+}
+
+.trip-selector {
     margin: 2em;
     padding: 1em;
     text-align: center;
@@ -92,8 +106,23 @@ header p:hover {
     border-radius: 8px;
 }
 
-#trip-selector h1 {
+.trip-selector h1 {
     color: #000000;
+}
+
+/* Station Checker */
+
+.station-checker-selector {
+    margin: 2em;
+    text-align: center;
+    color: #000000;
+    background-color: #E6E6E6;
+    border-radius: 8px;
+    padding: 1em;
+}
+
+.station-checker-selector h2 {
+    padding-bottom: 1em;
 }
 
 /* Vehicle positions */

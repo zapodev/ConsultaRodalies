@@ -13,7 +13,7 @@
             <p id="map-button">Ver mapa</p>
         </nav>
     </header>
-    <div id='trip-selector'>
+    <div class='trip-selector box'>
         <h2>Selecciona tu trayecto</h2>
         <br>
         <form action="../controllers/TripController.php" method="POST" name="tripForm">
@@ -40,7 +40,7 @@
             <button type="submit">Enviar</button>
         </form>
     </div>
-    <div>
+    <div class="station-checker-selector box">
         <h2>Consulta una estación</h2>
         <form action="../controllers/StationController.php" method="POST" name="tripForm">
             <select name="stationToCheck" id="stationToCheck">
@@ -55,7 +55,7 @@
             <button type="submit">Enviar</button>
         </form>
     </div>
-    <div class="vehicle-positions-selector">
+    <div class="vehicle-positions-selector box">
         <h2>Ubicación de los vehículos</h2>
         <br>
         <h3>Selecciona la línea que quieras consultar</h3>
@@ -77,7 +77,7 @@
             <button type="submit">Enviar</button>
         </form>
     </div>
-    <div class="notifications">
+    <div class="notifications box">
         <h2>Notificaciones</h2>
         <div class="carousel">
             <div class="group">
