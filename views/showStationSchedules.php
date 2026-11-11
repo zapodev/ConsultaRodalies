@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <meta charset="UTF-8">
-    <title>Ruta</title>
+    <title>Próximas salidas</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="stylesheet" type="text/css" href="../assets/css/showStationSchedules.css">
 <body>
@@ -50,7 +50,7 @@
             </div>';
         } else {
             echo '
-            <h2>Por el momento hay trenes para esta estación</h2>';
+            <h2 class="centered-text">Por el momento hay trenes para esta estación</h2>';
         }
     ?>
         <script src="../assets/js/homeButton.js"></script>
