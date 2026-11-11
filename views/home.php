@@ -41,7 +41,7 @@
         </form>
     </div>
     <div class="station-checker-selector box">
-        <h2>Consulta una estación</h2>
+        <h2>Próximas salidas</h2>
         <form action="../controllers/StationController.php" method="POST" name="tripForm">
             <select name="stationToCheck" id="stationToCheck">
             <?php foreach ($stationsData as $station) {
@@ -58,7 +58,7 @@
     <div class="vehicle-positions-selector box">
         <h2>Ubicación de los vehículos</h2>
         <br>
-        <h3>Selecciona la línea que quieras consultar</h3>
+        <h3>Selecciona la línea que quieras consultar:</h3>
         <br>
         <form action="../controllers/LineController.php" method="POST" name="lineForm">
             <label for="lineID">Línea:</label>
