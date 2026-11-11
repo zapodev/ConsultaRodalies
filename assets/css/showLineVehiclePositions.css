@@ -161,6 +161,16 @@ header p:hover {
     background-color: #adb5bd;
 }
 
+/* Shadow */
+
+table {
+    transition: filter 0.3s ease;
+}
+
+.vehicle-table:hover {
+    filter: drop-shadow(0 0px 5px rgba(52,58,64,0.5));
+}
+
 /* Redondea los bordes de la tabla */
 .vehicle-table thead tr:first-child th:first-child {
     border-top-left-radius: 10px;

@@ -25,7 +25,7 @@
                 }
                 foreach($lineVehiclesData as $vehicleData) {
                     echo '
-                    <table class="vehicle-table">
+                    <table class="vehicle-table table">
                         <thead class="table-header">
                             <tr>
                                 <th colspan="4">'. $vehicleData->id. '</th>
