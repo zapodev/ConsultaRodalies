@@ -53,6 +53,11 @@ select, ::picker(select) {
     color: #000000;
 }
 
+select {
+  max-height: 150px; /* Adjust based on option height */
+  overflow-y: auto;
+}
+
 button {
     appearance: button;
     font-family:
