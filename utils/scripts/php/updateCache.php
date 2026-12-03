@@ -19,7 +19,7 @@ downloadFomentoTransit();
 shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/import_stop_times.sql"');
 shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/import_trips.sql"');
 shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/import_calendar.sql"');
-shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/update_stations.sql"');
+shell_exec('sqlite3 '. DB_PATH. ' ".read ../sql/update_routes.sql"');
 
 function downloadStations() {
     $manager = new ResourceManager();
